@@ -611,10 +611,10 @@ b {
   background-color: var(--background-color);
   font-size: var(--fs-sm);
   position: relative;
+  border-top: 1px solid color-mix(in srgb, var(--default-color), transparent 90%);
 }
 .footer .footer-top {
   padding-top: 50px;
-  border-top: 1px solid color-mix(in srgb, var(--default-color), transparent 90%);
 }
 .footer .footer-about .logo {
   line-height: 1;
@@ -3033,6 +3033,46 @@ section,
   color: color-mix(in srgb, var(--default-color), transparent 10%);
   line-height: 1.6;
 }
+.department-details .department-details .details-content .btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 54px;
+  padding: 0 1.75rem;
+  border-radius: 999px;
+  font-size: 1rem;
+  font-weight: var(--fw-bold);
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+.department-details .department-details .details-content .btn-primary i {
+  font-size: 1.1rem;
+}
+.department-details .department-details .details-content .btn-primary:hover {
+  transform: translateY(-2px);
+  text-decoration: none;
+}
+.department-details .department-details .details-content .btn-primary:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--accent-color), transparent 50%);
+  outline-offset: 3px;
+}
+.department-details .department-details .details-content .btn-primary {
+  background: var(--accent-color);
+  color: var(--contrast-color);
+  border: 0;
+  box-shadow: 0 10px 24px color-mix(in srgb, var(--accent-color), transparent 65%);
+}
+.department-details .department-details .details-content .btn-primary:hover, .department-details .department-details .details-content .btn-primary:focus {
+  background: color-mix(in srgb, var(--accent-color), black 12%);
+  color: var(--contrast-color);
+}
+.department-details .department-details .details-content .btn-primary:hover {
+  box-shadow: 0 14px 28px color-mix(in srgb, var(--accent-color), transparent 55%);
+}
 .department-details .department-details .info-sidebar .info-card {
   background-color: var(--surface-color);
   padding: 2rem;
@@ -3052,17 +3092,22 @@ section,
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 1rem;
   padding: 0.75rem 0;
   border-bottom: 1px solid color-mix(in srgb, var(--default-color), transparent 95%);
 }
 .department-details .department-details .info-sidebar .info-card .hours-list .hours-item:last-child {
   border-bottom: none;
 }
-.department-details .department-details .info-sidebar .info-card .hours-list .hours-item span:first-child {
+.department-details .department-details .info-sidebar .info-card .hours-list .hours-item > span:first-child {
+  flex-shrink: 0;
   color: color-mix(in srgb, var(--default-color), transparent 20%);
   font-weight: 500;
 }
-.department-details .department-details .info-sidebar .info-card .hours-list .hours-item span:last-child {
+.department-details .department-details .info-sidebar .info-card .hours-list .hours-item > span:last-child {
+  min-width: 0;
+  text-align: right;
+  overflow-wrap: anywhere;
   color: var(--default-color);
   font-weight: var(--fw-bold);
 }
@@ -3648,6 +3693,7 @@ section,
 .service-details-2 .service-card.treatment-card .card-icon i {
   font-size: 1.5rem;
 }
+.service-details-2 .service-card.treatment-card h2,
 .service-details-2 .service-card.treatment-card h3 {
   font-size: var(--fs-h4);
   font-weight: var(--fw-subheading);
@@ -3657,6 +3703,49 @@ section,
   grid-column: 1/-1;
   margin: 1rem 0 0;
   font-size: var(--fs-sm);
+}
+.service-details-2 .service-card.treatment-card.out-of-network {
+  align-content: center;
+}
+.service-details-2 .service-card.treatment-card.out-of-network p {
+  font-size: var(--fs-body);
+  line-height: 1.7;
+}
+.service-details-2 .treatment-areas-list {
+  height: 100%;
+  padding: 2rem;
+  border-radius: 15px;
+  border: 1px solid color-mix(in srgb, var(--accent-color), transparent 85%);
+}
+.service-details-2 .treatment-areas-list h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: var(--fs-h4);
+  font-weight: var(--fw-subheading);
+  margin-bottom: 1.25rem;
+}
+.service-details-2 .treatment-areas-list h3 i {
+  color: var(--accent-color);
+}
+.service-details-2 .treatment-areas-list ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.service-details-2 .treatment-areas-list ul li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.7rem;
+  margin-bottom: 0.7rem;
+  color: color-mix(in srgb, var(--default-color), transparent 10%);
+}
+.service-details-2 .treatment-areas-list ul li:last-child {
+  margin-bottom: 0;
+}
+.service-details-2 .treatment-areas-list ul li i {
+  color: var(--accent-color);
+  flex-shrink: 0;
 }
 .service-details-2 .booking-section {
   background: color-mix(in srgb, var(--accent-color), transparent 95%);
@@ -4432,88 +4521,6 @@ section,
 /*--------------------------------------------------------------
 # Membership Plan (/resources/insurance) and Join page (/resources/insurance/join)
 --------------------------------------------------------------*/
-.membership .plan-card {
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  background: var(--surface-color);
-  border: 1px solid color-mix(in srgb, var(--default-color), transparent 88%);
-  border-radius: 16px;
-  padding: 1.75rem 1.5rem;
-  box-shadow: 0 10px 30px color-mix(in srgb, var(--default-color), transparent 94%);
-}
-.membership .plan-card.featured {
-  border: 2px solid var(--accent-color);
-  box-shadow: 0 14px 34px color-mix(in srgb, var(--accent-color), transparent 82%);
-}
-.membership .plan-header {
-  text-align: center;
-  padding-bottom: 1.25rem;
-  margin-bottom: 1.25rem;
-  border-bottom: 1px solid color-mix(in srgb, var(--default-color), transparent 88%);
-}
-.membership .plan-name {
-  font-size: var(--fs-h4);
-  font-weight: var(--fw-subheading);
-  margin-bottom: 0.25rem;
-}
-.membership .plan-ages {
-  font-size: var(--fs-xs);
-  font-weight: var(--fw-bold);
-  letter-spacing: var(--ls-eyebrow);
-  text-transform: uppercase;
-  color: var(--accent-color);
-  margin-bottom: 0.75rem;
-}
-.membership .plan-price {
-  margin-bottom: 0.25rem;
-  color: var(--heading-color);
-}
-.membership .plan-price .amount {
-  font-family: var(--heading-font);
-  font-size: var(--fs-stat);
-  font-weight: var(--fw-heading);
-  line-height: 1;
-}
-.membership .plan-price .period {
-  font-size: var(--fs-body);
-  margin-left: 2px;
-}
-.membership .plan-yearly {
-  font-size: var(--fs-sm);
-  color: color-mix(in srgb, var(--default-color), transparent 25%);
-  margin-bottom: 0.75rem;
-}
-.membership .plan-savings {
-  display: inline-block;
-  font-size: var(--fs-xs);
-  font-weight: var(--fw-medium);
-  color: var(--accent-color);
-  background: color-mix(in srgb, var(--accent-color), transparent 90%);
-  border-radius: 999px;
-  padding: 0.25rem 0.75rem;
-}
-.membership .plan-includes {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-.membership .plan-includes li {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.5rem;
-  font-size: var(--fs-sm);
-  line-height: 1.5;
-  margin-bottom: 0.6rem;
-}
-.membership .plan-includes li:last-child {
-  margin-bottom: 0;
-}
-.membership .plan-includes i {
-  color: var(--accent-color);
-  margin-top: 0.15rem;
-  flex-shrink: 0;
-}
 .membership .benefit-item {
   display: flex;
   gap: 0.875rem;
