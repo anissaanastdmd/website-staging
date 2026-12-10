@@ -49,6 +49,26 @@
         mobileNavToggleBtn.focus();
       }
     });
+    // While the mobile menu is open it covers the page, so Tab and Shift+Tab cycle through
+    // the menu (its button and visible links) instead of moving to hidden content behind it.
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Tab' || !document.querySelector('.mobile-nav-active')) return;
+      const focusable = [...document.querySelectorAll('#navmenu button, #navmenu a[href]')]
+        .filter((el) => el.offsetWidth > 0 || el.offsetHeight > 0);
+      if (!focusable.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      } else if (!document.querySelector('#navmenu').contains(document.activeElement)) {
+        e.preventDefault();
+        first.focus();
+      }
+    });
   }
 
   /**
