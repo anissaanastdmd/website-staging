@@ -214,4 +214,15 @@
     });
   });
 
+  /**
+   * Clear forms when arriving via the back/forward button (e.g. "Go back" from Formspree),
+   * whether the page comes from the bfcache (persisted) or the browser restores field values.
+   */
+  window.addEventListener('pageshow', function(event) {
+    var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+    if (event.persisted || (nav && nav.type === 'back_forward')) {
+      document.querySelectorAll('form').forEach(function(form) { form.reset(); });
+    }
+  });
+
 })();
